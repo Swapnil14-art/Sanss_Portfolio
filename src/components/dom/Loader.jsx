@@ -1,27 +1,24 @@
 import SplitType from 'split-type';
 import clsx from 'clsx';
 import gsap from 'gsap';
+import portfolioConfig from '@src/config/portfolio';
 import styles from '@src/components/dom/styles/loader.module.scss';
 import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect';
 import { useRef } from 'react';
-import { useRouter } from 'next/router';
 import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '@src/store';
 
 function Loader() {
-  const [lenis, introOut, setIntroOut, setIsLoading, setIsAbout] = useStore(useShallow((state) => [state.lenis, state.introOut, state.setIntroOut, state.setIsLoading, state.setIsAbout]));
+  const [lenis, introOut, setIntroOut, setIsLoading] = useStore(useShallow((state) => [state.lenis, state.introOut, state.setIntroOut, state.setIsLoading]));
 
   const progressRef = useRef(null);
   const fullNameRef = useRef(null);
   const shortNameRef = useRef(null);
   const root = useRef(null);
-  const router = useRouter();
 
   useIsomorphicLayoutEffect(() => {
     let ctx;
     if (!introOut) {
-      setIsAbout(router.asPath === '/about');
-
       ctx = gsap.context(() => {
         gsap.to(progressRef.current, {
           duration: 5,
@@ -157,14 +154,14 @@ function Loader() {
       <div className={styles.innerContainer}>
         <div className={styles.fullNameContainer}>
           <h2 ref={fullNameRef} className={clsx(styles.fullName, 'h2')}>
-            {introOut ? 'Loading' : 'Evangelos Giatsidis'}
+            {introOut ? 'Loading' : portfolioConfig.loader.fullName}
           </h2>
         </div>
 
         {!introOut && (
           <div className={styles.shortNameContainer}>
             <h2 ref={shortNameRef} className={clsx(styles.shortName, 'h2')}>
-              Call me Giats
+              {portfolioConfig.loader.tagline}
             </h2>
           </div>
         )}

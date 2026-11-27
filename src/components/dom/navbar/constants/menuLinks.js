@@ -1,19 +1,3 @@
-const menuLinks = [
-  {
-    title: 'Home',
-    href: '/',
-  },
-  {
-    title: 'About me',
-    href: '/about',
-  },
-  {
-    title: 'Projects',
-    href: '/projects',
-  },
-  {
-    title: 'Contact',
-    href: undefined,
-  },
-];
-export default menuLinks;
+import portfolioConfig from '@src/config/portfolio';
+
+export default portfolioConfig.navigation.sections;

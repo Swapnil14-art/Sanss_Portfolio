@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react';
+import portfolioConfig from '@src/config/portfolio';
 
 function Time() {
-  const formatTime = () => new Intl.DateTimeFormat('el-GR', { hour12: false, hour: '2-digit', minute: '2-digit' }).format(new Date());
+  const formatTime = () =>
+    new Intl.DateTimeFormat('en-GB', {
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: portfolioConfig.identity.timezone,
+    }).format(new Date());
+
   const [time, setTime] = useState(formatTime());
 
   useEffect(() => {

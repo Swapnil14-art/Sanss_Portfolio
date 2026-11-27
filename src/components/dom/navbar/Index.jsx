@@ -3,16 +3,15 @@ import Link from 'next/link';
 import MenuButton from '@src/components/dom/navbar/components/MenuButton';
 import MenuLinks from '@src/components/dom/navbar/components/MenuLinks';
 import clsx from 'clsx';
+import portfolioConfig from '@src/config/portfolio';
 import styles from '@src/components/dom/navbar/styles/index.module.scss';
 import { useCallback } from 'react';
 import useIsMobile from '@src/hooks/useIsMobile';
-import { useRouter } from 'next/router';
 import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '@src/store';
 
 function Navbar() {
   const isMobile = useIsMobile();
-  const router = useRouter();
   const [lenis] = useStore(useShallow((state) => [state.lenis]));
 
   const scrollToPosition = useCallback(
@@ -32,10 +31,8 @@ function Navbar() {
   );
 
   const goToTop = useCallback(() => {
-    if (router.pathname === '/') {
-      scrollToPosition(0);
-    }
-  }, [router.pathname, scrollToPosition]);
+    scrollToPosition(0);
+  }, [scrollToPosition]);
 
   return (
     <>
@@ -44,11 +41,11 @@ function Navbar() {
       <header className={styles.root} role="banner">
         <div className={styles.innerHeader}>
           <Link onClick={goToTop} aria-label="Go home" scroll={false} href="/">
-            <h4 className={clsx('bold', 'h4')}>GIATS</h4>
+            <h4 className={clsx('bold', 'h4')}>{portfolioConfig.identity.shortName}</h4>
           </Link>
 
           <div className={styles.rightContainer}>
-            {!isMobile && <ButtonLink href="mailto:vaggelisgiats@gmail.com" label="GET IN TOUCH" />}
+            {!isMobile && <ButtonLink href={`mailto:${portfolioConfig.identity.email}`} label="GET IN TOUCH" />}
             <MenuButton />
           </div>
         </div>

@@ -5,10 +5,10 @@ import clsx from 'clsx';
 import footerLinks from '@src/components/dom/navbar/constants/footerLinks';
 import gsap from 'gsap';
 import menuLinks from '@src/components/dom/navbar/constants/menuLinks';
+import portfolioConfig from '@src/config/portfolio';
 import projectsLinks from '@src/components/dom/navbar/constants/projectsLinks';
 import styles from '@src/components/dom/navbar/styles/menuLinks.module.scss';
 import useIsMobile from '@src/hooks/useIsMobile';
-import { useRouter } from 'next/router';
 import { useStore } from '@src/store';
 
 function MenuLinks() {
@@ -17,7 +17,6 @@ function MenuLinks() {
   const [isMenuOpen, setIsMenuOpen, lenis, isLoading] = useStore((state) => [state.isMenuOpen, state.setIsMenuOpen, state.lenis, state.isLoading]);
   const menuRef = useRef();
   const menuLinksItemsRef = useRef([]);
-  const router = useRouter();
 
   const setupMenuAnimation = (gsapTimeline, refs) => {
     const fluidCanvas = document?.getElementById('fluidCanvas');
@@ -62,55 +61,42 @@ function MenuLinks() {
     }
   }, [isMenuOpen]);
 
-  const goToBottom = () => {
+  const scrollToSection = (targetId) => {
     setIsMenuOpen(false);
 
     setTimeout(() => {
-      const mainElement = document.querySelector('main');
-      if (mainElement) {
-        const mainHeight = mainElement.scrollHeight;
-        lenis.scrollTo(mainHeight, {
+      if (!lenis) return;
+      if (targetId === 'home') {
+        lenis.scrollTo(0, {
           duration: 1.5,
           force: true,
           easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
-          onComplete: () => {
-            lenis.start();
-          },
+          onComplete: () => lenis.start(),
         });
+        return;
+      }
+
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        lenis.scrollTo(targetElement, {
+          duration: 1.5,
+          force: true,
+          easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+          onComplete: () => lenis.start(),
+        });
+      } else {
+        const mainElement = document.querySelector('main');
+        if (mainElement) {
+          lenis.scrollTo(mainElement.scrollHeight, {
+            duration: 1.5,
+            force: true,
+            easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+            onComplete: () => lenis.start(),
+          });
+        }
       }
     }, 850);
   };
-
-  const renderMenuLinks = (links, refs, pathname) =>
-    links.map((link, index) => (
-      <div
-        ref={(el) => {
-          menuLinksItemsRef.current[index + 1] = el;
-        }}
-        key={link.title}
-        className={clsx(styles.menuListItem, pathname === link.href && styles.menuListItemActive)}
-      >
-        {link.href !== undefined ? (
-          <Link aria-label={`Go ${link.title}`} scroll={false} href={link.href}>
-            <span>{link.title}</span>
-          </Link>
-        ) : (
-          <span
-            onClick={goToBottom}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                goToBottom();
-              }
-            }}
-          >
-            {link.title}
-          </span>
-        )}
-      </div>
-    ));
 
   return (
     <nav id="menu" ref={menuRef} className={styles.menu}>
@@ -121,7 +107,29 @@ function MenuLinks() {
           }}
           className={styles.menuList}
         >
-          {renderMenuLinks(menuLinks, menuLinksItemsRef, router.pathname)}
+          {menuLinks.map((link, index) => (
+            <div
+              ref={(el) => {
+                menuLinksItemsRef.current[index + 1] = el;
+              }}
+              key={link.title}
+              className={clsx(styles.menuListItem, index === 0 && styles.menuListItemActive)}
+            >
+              <span
+                onClick={() => scrollToSection(link.targetId)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    scrollToSection(link.targetId);
+                  }
+                }}
+              >
+                {link.title}
+              </span>
+            </div>
+          ))}
         </div>
         <div
           ref={(el) => {
@@ -137,9 +145,19 @@ function MenuLinks() {
               key={link.title}
               className={styles.menuListItem}
             >
-              <Link aria-label={`Go ${link.title}`} scroll={false} href={link.href}>
-                <span>{link.title}</span>
-              </Link>
+              <span
+                onClick={() => scrollToSection(link.targetId)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    scrollToSection(link.targetId);
+                  }
+                }}
+              >
+                {link.title}
+              </span>
             </div>
           ))}
         </div>
@@ -156,7 +174,7 @@ function MenuLinks() {
             }}
             className={styles.menuListItem}
           >
-            <Link aria-label="Send email" scroll={false} href="mailto:vaggelisgiats@gmail.com">
+            <Link aria-label="Send email" scroll={false} href={`mailto:${portfolioConfig.identity.email}`}>
               <span>GET IN TOUCH</span>
             </Link>
           </div>
@@ -185,7 +203,7 @@ function MenuLinks() {
           type="button"
           onClick={() => {
             setIsMenuOpen(false);
-            lenis.start();
+            lenis?.start();
           }}
           className={styles.menuClose}
         >

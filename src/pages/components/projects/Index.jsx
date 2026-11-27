@@ -1,11 +1,10 @@
 /* eslint-disable no-return-assign */
 /* eslint-disable no-nested-ternary */
 import AppearByWords from '@src/components/animationComponents/appearByWords/Index';
-import ButtonLink from '@src/components/animationComponents/buttonLink/Index';
 import Image from 'next/image';
-import Link from 'next/link';
 import clsx from 'clsx';
 import { gsap } from 'gsap';
+import portfolioConfig from '@src/config/portfolio';
 import projects from '@src/constants/projects';
 import styles from '@src/pages/components/projects/styles/projects.module.scss';
 import useIsMobile from '@src/hooks/useIsMobile';
@@ -22,8 +21,6 @@ function Projects() {
 
   const rootRef = useRef();
   const projectRefs = useRef([]);
-
-  const newProjects = [projects[0], projects[1], projects[4]];
 
   const setupProjectAnimations = () => {
     const ctx = gsap.context(() => {
@@ -60,24 +57,24 @@ function Projects() {
 
   return (
     <>
-      <section className={clsx(styles.titleContainer, 'layout-grid-inner')}>
+      <section id="projects" className={clsx(styles.titleContainer, 'layout-grid-inner')}>
         <h1 className={clsx(styles.title, 'h1')}>
-          <AppearByWords>Selected Projects</AppearByWords>
+          <AppearByWords>{portfolioConfig.projects.sectionTitle}</AppearByWords>
         </h1>
       </section>
       <section ref={rootRef} className={clsx(styles.root, 'layout-block-inner')}>
         <div className={styles.innerContainer}>
-          {newProjects.map((project, index) => (
-            <Link aria-label={`Go ${project.title}`} id={project.id} key={project.id} scroll={false} href={project.link} className={clsx(styles.card)}>
+          {projects.map((project, index) => (
+            <div id={project.id} key={project.id} className={clsx(styles.card)}>
               <div
                 style={
                   !isMobile
                     ? {
-                        height: index === newProjects.length - 1 ? '200svh' : `${200 + 100 * index}svh`,
+                        height: index === projects.length - 1 ? '200svh' : `${200 + 100 * index}svh`,
                         top: index === 0 ? '0px' : '-100svh',
                       }
                     : {
-                        height: index === newProjects.length - 1 ? '100svh' : `${200 + 100 * index}svh`,
+                        height: index === projects.length - 1 ? '100svh' : `${200 + 100 * index}svh`,
                         top: index === 0 ? '0px' : '-50svh',
                       }
                 }
@@ -85,22 +82,29 @@ function Projects() {
               >
                 <div className={clsx(styles.container, 'layout-grid-inner')}>
                   <div className={styles.projectsDetails}>
-                    <h6 className="h6">{project.date}</h6>
+                    <h6 className="h6">
+                      {project.date} · {project.subtitle}
+                    </h6>
                     <h3 className="h3">{project.title}</h3>
+                    {!isMobile && <h6 className="p-l">{project.description}</h6>}
                   </div>
                   <div className={styles.imageContainer}>
-                    <Image src={project.img} fill sizes="100%" alt={project.title} />
+                    <Image src={project.img} fill sizes="100%" alt={`${project.title} — ${project.subtitle}`} />
                   </div>
                 </div>
               </div>
               <div ref={(el) => (projectRefs.current[index] = el)} className={styles.canvas}>
-                <Image priority className={index === 0 ? styles.firstCard : index === newProjects.length - 1 ? styles.lastCard : undefined} src={project.img} fill sizes="100%" alt={project.title} />
+                <Image
+                  priority
+                  className={index === 0 ? styles.firstCard : index === projects.length - 1 ? styles.lastCard : undefined}
+                  src={project.img}
+                  fill
+                  sizes="100%"
+                  alt={`${project.title} — ${project.subtitle}`}
+                />
               </div>
-            </Link>
+            </div>
           ))}
-        </div>
-        <div className={styles.buttonContainer}>
-          <ButtonLink href="/projects" label="ALL PROJECTS" />
         </div>
       </section>
     </>

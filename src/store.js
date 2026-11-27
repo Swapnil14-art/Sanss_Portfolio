@@ -12,6 +12,4 @@ export const useStore = create((set) => ({
   setIsLoading: (isLoading) => set({ isLoading }),
   fluidColor: '#d7d7d4',
   setFluidColor: (fluidColor) => set({ fluidColor }),
-  isAbout: false,
-  setIsAbout: (isAbout) => set({ isAbout }),
 }));

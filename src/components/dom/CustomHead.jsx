@@ -1,25 +1,20 @@
 import NextHead from 'next/head';
 import { NextSeo } from 'next-seo';
 import PropTypes from 'prop-types';
+import portfolioConfig from '@src/config/portfolio';
 
-const SITE_URL = 'https://giats.me';
+const SITE_URL = portfolioConfig.identity.siteUrl;
 const OG_IMAGE = `${SITE_URL}/og.png`;
 
 const getSchema = () => ({
   '@context': 'http://schema.org',
   '@type': 'Person',
-  name: 'Evangelos (Giats) Giatsidis',
-  jobTitle: 'Senior Frontend Developer',
+  name: portfolioConfig.identity.name,
+  jobTitle: portfolioConfig.identity.role,
   url: SITE_URL,
   image: OG_IMAGE,
-  email: 'mailto:vaggelisgiats@gmail.com',
-  sameAs: ['https://www.linkedin.com/in/giats/', 'https://github.com/Giats2498', 'https://twitter.com/Giats_', 'https://www.instagram.com/giats_/'],
-  alumniOf: [
-    { '@type': 'Organization', name: 'Company 1' },
-    { '@type': 'Organization', name: 'Company 2' },
-    { '@type': 'Organization', name: 'Company 3' },
-    { '@type': 'Organization', name: 'Company 4' },
-  ],
+  email: `mailto:${portfolioConfig.identity.email}`,
+  sameAs: portfolioConfig.socialLinks.map((link) => link.href),
 });
 
 function CustomHead({ title = '', description, keywords }) {
@@ -32,10 +27,10 @@ function CustomHead({ title = '', description, keywords }) {
         <meta name="robots" content={process.env.NODE_ENV !== 'development' ? 'index,follow' : 'noindex,nofollow'} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
         <meta name="keywords" content={keywords && keywords.length ? keywords.join(',') : keywords} />
-        <meta name="author" content="Evangelos (Giats) Giatsidis" />
+        <meta name="author" content={portfolioConfig.identity.name} />
         <meta name="referrer" content="no-referrer" />
         <meta name="format-detection" content="telephone=no" />
-        <meta name="geo.region" content="US" />
+        <meta name="geo.region" content="GB" />
 
         {/* Canonical and Title */}
         <link rel="canonical" href={SITE_URL} />
