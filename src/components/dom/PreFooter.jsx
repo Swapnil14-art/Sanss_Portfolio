@@ -14,9 +14,6 @@ function PreFooter() {
             </h2>
           ))}
         </div>
-        <div>
-          <h6 className="h6">{portfolioConfig.preFooter.subtitle}</h6>
-        </div>
       </div>
 
       <div className={styles.canvas}>

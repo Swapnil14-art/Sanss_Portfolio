@@ -16,7 +16,6 @@ import { useShallow } from 'zustand/react/shallow';
 import { useStore } from '@src/store';
 import { useWindowSize } from '@darkroom.engineering/hamo';
 
-const Time = dynamic(() => import('@src/components/dom/Time'), { ssr: false });
 const GoTop = dynamic(() => import('@src/components/dom/GoTop'), { ssr: false });
 
 function Footer() {
@@ -121,21 +120,6 @@ function Footer() {
         </AppearTitle>
       </div>
 
-      <div className={styles.middleContainer} style={{ gridColumn: '1 / 9' }}>
-        <AppearTitle isFooter>
-          <div className="p-x">Based in {portfolioConfig.identity.location}</div>
-          <div className={clsx('p-x', styles.middleText)}>
-            Current Time: <Time />
-          </div>
-        </AppearTitle>
-      </div>
-
-      <div className={styles.middleContainer} style={{ gridColumn: '9 / 13' }}>
-        <AppearTitle isFooter>
-          <div className="p-x">Availability</div>
-          <div className={clsx('p-x', styles.middleText)}>{portfolioConfig.identity.availability}</div>
-        </AppearTitle>
-      </div>
       <div className={styles.middleContainer} style={{ gridColumn: '13 / 17', textAlign: isMobile ? 'left' : 'right' }}>
         <AppearTitle isFooter>
           <div className="p-x">

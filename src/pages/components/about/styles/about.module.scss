@@ -55,6 +55,32 @@
         margin-top: var(--layout-columns-gap);
         width: max-content;
       }
+
+      .skillsTools {
+        margin-top: calc(var(--layout-columns-gap) * 1.5);
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--layout-columns-gap) * 0.6);
+
+        .skillsToolsRow {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25vw;
+          @include mobile {
+            gap: 1vw;
+          }
+        }
+
+        .skillsToolsLabel {
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          opacity: 0.6;
+        }
+
+        .skillsToolsValue {
+          margin: 0;
+        }
+      }
     }
     .imageContainer {
       height: 53vw;

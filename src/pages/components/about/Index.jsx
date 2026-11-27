@@ -12,6 +12,7 @@ function About() {
   const isMobile = useIsMobile();
   const rootRef = useRef();
   const animatedImageRef = useRef();
+  const { skillsAndTools } = portfolioConfig.about;
 
   const setupScrollAnimation = () => {
     const ctx = gsap.context(() => {
@@ -85,6 +86,16 @@ function About() {
               ))}
             </AppearTitle>
           )}
+          <div className={styles.skillsTools}>
+            <div className={styles.skillsToolsRow}>
+              <span className={clsx('p-xs', 'bold', styles.skillsToolsLabel)}>{skillsAndTools.skillsLabel}</span>
+              <p className={clsx('p-l', styles.skillsToolsValue)}>{skillsAndTools.skills}</p>
+            </div>
+            <div className={styles.skillsToolsRow}>
+              <span className={clsx('p-xs', 'bold', styles.skillsToolsLabel)}>{skillsAndTools.toolsLabel}</span>
+              <p className={clsx('p-l', styles.skillsToolsValue)}>{skillsAndTools.tools}</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

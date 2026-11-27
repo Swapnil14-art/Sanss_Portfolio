@@ -16,13 +16,14 @@ function Clients() {
   const badgeRefs = useRef([]);
   const rootRef = useRef();
   const windowSize = useWindowSize();
-  const { items } = portfolioConfig.skills;
+  const { items } = portfolioConfig.contents;
 
   const setupScrollAnimation = () => {
     const ctx = gsap.context(() => {
       if (!isMobile) {
         const vw = (coef) => windowSize.height * (coef / 100);
         textRefs.current.forEach((textRef, index) => {
+          if (!textRef) return;
           gsap
             .timeline({
               scrollTrigger: {
@@ -51,17 +52,23 @@ function Clients() {
   }, [isMobile, windowSize.height]);
 
   return (
-    <section id="expertise" ref={rootRef} className={clsx(styles.root, 'layout-grid-inner')}>
-      <h1 className={clsx(styles.sectionTitle, 'h1')}>
-        <AppearByWords>{portfolioConfig.skills.sectionTitle}</AppearByWords>
-      </h1>
+    <section id="contents" ref={rootRef} className={clsx(styles.root, 'layout-grid-inner')}>
+      <div className={styles.sectionHeader}>
+        <h1 className={clsx(styles.sectionTitle, 'h1')}>
+          <AppearByWords>{portfolioConfig.contents.sectionTitle}</AppearByWords>
+        </h1>
+        <h6 className={clsx(styles.sideLabel, 'h6')}>{portfolioConfig.contents.sideLabel}</h6>
+      </div>
+
+      {/* Item 01 */}
       {isMobile ? <div className={styles.mobileEmpty} /> : null}
       {isMobile ? (
         <div className={styles.mobileCount}>
-          <AppearTitle>{items[0].year}</AppearTitle>
+          <AppearTitle>{items[0].number}</AppearTitle>
         </div>
       ) : null}
       <div
+        id={items[0].id}
         ref={(el) => {
           badgeRefs.current[0] = el;
         }}
@@ -76,11 +83,7 @@ function Clients() {
             <h4 className={clsx('h4', 'bold')}>{items[0].title}</h4>
           </AppearTitle>
           <AppearTitle>
-            {items[0].lines.map((line) => (
-              <div key={line} className="p-l">
-                {line}
-              </div>
-            ))}
+            <div className="p-l">{items[0].description}</div>
           </AppearTitle>
         </div>
       ) : null}
@@ -94,29 +97,28 @@ function Clients() {
             className={styles.firstText}
           >
             <AppearTitle>
-              <h6 className="h6">{items[0].year}</h6>
+              <h6 className="h6">{items[0].number}</h6>
             </AppearTitle>
             <AppearTitle>
               <h4 className={clsx('h4', 'bold', styles.title)}>{items[0].title}</h4>
             </AppearTitle>
             <AppearTitle>
-              {items[0].lines.map((line) => (
-                <div key={line} className="p-l">
-                  {line}
-                </div>
-              ))}
+              <div className="p-l">{items[0].description}</div>
             </AppearTitle>
           </div>
         </>
       ) : null}
+
+      {/* Item 02 */}
       {!isMobile ? <div className={styles.secondEmpty} /> : null}
       {isMobile ? <div className={styles.mobileEmpty} /> : null}
       {isMobile ? (
         <div className={styles.mobileCount}>
-          <AppearTitle>{items[1].year}</AppearTitle>
+          <AppearTitle>{items[1].number}</AppearTitle>
         </div>
       ) : null}
       <div
+        id={items[1].id}
         ref={(el) => {
           badgeRefs.current[1] = el;
         }}
@@ -131,11 +133,7 @@ function Clients() {
             <h4 className={clsx('h4', 'bold')}>{items[1].title}</h4>
           </AppearTitle>
           <AppearTitle>
-            {items[1].lines.map((line) => (
-              <div key={line} className="p-l">
-                {line}
-              </div>
-            ))}
+            <div className="p-l">{items[1].description}</div>
           </AppearTitle>
         </div>
       ) : null}
@@ -148,29 +146,28 @@ function Clients() {
             className={styles.secondText}
           >
             <AppearTitle>
-              <h6 className="h6">{items[1].year}</h6>
+              <h6 className="h6">{items[1].number}</h6>
             </AppearTitle>
             <AppearTitle>
               <h4 className={clsx('h4', 'bold', styles.title)}>{items[1].title}</h4>
             </AppearTitle>
             <AppearTitle>
-              {items[1].lines.map((line) => (
-                <div key={line} className="p-l">
-                  {line}
-                </div>
-              ))}
+              <div className="p-l">{items[1].description}</div>
             </AppearTitle>
           </div>
           <div className={styles.fourthEmpty} />
         </>
       ) : null}
+
+      {/* Item 03 */}
       {isMobile ? <div className={styles.mobileEmpty} /> : null}
       {isMobile ? (
         <div className={styles.mobileCount}>
-          <AppearTitle>{items[2].year}</AppearTitle>
+          <AppearTitle>{items[2].number}</AppearTitle>
         </div>
       ) : null}
       <div
+        id={items[2].id}
         ref={(el) => {
           badgeRefs.current[2] = el;
         }}
@@ -185,11 +182,7 @@ function Clients() {
             <h4 className={clsx('h4', 'bold')}>{items[2].title}</h4>
           </AppearTitle>
           <AppearTitle>
-            {items[2].lines.map((line) => (
-              <div key={line} className="p-l">
-                {line}
-              </div>
-            ))}
+            <div className="p-l">{items[2].description}</div>
           </AppearTitle>
         </div>
       ) : null}
@@ -203,17 +196,62 @@ function Clients() {
             className={styles.thirdText}
           >
             <AppearTitle>
-              <h6 className="h6">{items[2].year}</h6>
+              <h6 className="h6">{items[2].number}</h6>
             </AppearTitle>
             <AppearTitle>
               <h4 className={clsx('h4', 'bold', styles.title)}>{items[2].title}</h4>
             </AppearTitle>
             <AppearTitle>
-              {items[2].lines.map((line) => (
-                <div key={line} className="p-l">
-                  {line}
-                </div>
-              ))}
+              <div className="p-l">{items[2].description}</div>
+            </AppearTitle>
+          </div>
+        </>
+      ) : null}
+
+      {/* Item 04 */}
+      {isMobile ? <div className={styles.mobileEmpty} /> : null}
+      {isMobile ? (
+        <div className={styles.mobileCount}>
+          <AppearTitle>{items[3].number}</AppearTitle>
+        </div>
+      ) : null}
+      <div
+        id={items[3].id}
+        ref={(el) => {
+          badgeRefs.current[3] = el;
+        }}
+        className={styles.fourth}
+      >
+        <Badge name={items[3].badgeName} />
+      </div>
+      {isMobile ? <div className={styles.mobileEmptySecond} /> : null}
+      {isMobile ? (
+        <div className={styles.textMobile}>
+          <AppearTitle>
+            <h4 className={clsx('h4', 'bold')}>{items[3].title}</h4>
+          </AppearTitle>
+          <AppearTitle>
+            <div className="p-l">{items[3].description}</div>
+          </AppearTitle>
+        </div>
+      ) : null}
+      {!isMobile ? (
+        <>
+          <div className={styles.sixthEmpty} />
+          <div
+            ref={(el) => {
+              textRefs.current[3] = el;
+            }}
+            className={styles.fourthText}
+          >
+            <AppearTitle>
+              <h6 className="h6">{items[3].number}</h6>
+            </AppearTitle>
+            <AppearTitle>
+              <h4 className={clsx('h4', 'bold', styles.title)}>{items[3].title}</h4>
+            </AppearTitle>
+            <AppearTitle>
+              <div className="p-l">{items[3].description}</div>
             </AppearTitle>
           </div>
         </>

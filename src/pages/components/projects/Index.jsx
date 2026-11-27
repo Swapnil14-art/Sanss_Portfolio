@@ -1,6 +1,7 @@
 /* eslint-disable no-return-assign */
 /* eslint-disable no-nested-ternary */
 import AppearByWords from '@src/components/animationComponents/appearByWords/Index';
+import Arrow from '@src/components/imageComponents/Arrow';
 import Image from 'next/image';
 import clsx from 'clsx';
 import { gsap } from 'gsap';
@@ -17,10 +18,24 @@ import { useWindowSize } from '@darkroom.engineering/hamo';
 function Projects() {
   const isMobile = useIsMobile();
   const windowSize = useWindowSize();
-  const [isLoading] = useStore(useShallow((state) => [state.isLoading]));
+  const [isLoading, lenis] = useStore(useShallow((state) => [state.isLoading, state.lenis]));
 
   const rootRef = useRef();
   const projectRefs = useRef([]);
+
+  const handleSeeClick = (targetId) => {
+    const targetElement = document.getElementById(targetId);
+    if (!targetElement) return;
+    if (lenis) {
+      lenis.scrollTo(targetElement, {
+        duration: 1.5,
+        force: true,
+        easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+      });
+    } else {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const setupProjectAnimations = () => {
     const ctx = gsap.context(() => {
@@ -87,6 +102,12 @@ function Projects() {
                     </h6>
                     <h3 className="h3">{project.title}</h3>
                     {!isMobile && <h6 className="p-l">{project.description}</h6>}
+                    <div className={styles.seeButtonWrap}>
+                      <button type="button" aria-label={`See ${project.title} in Contents`} onClick={() => handleSeeClick(project.contentTargetId)} className={clsx('p-xs', styles.seeButton)}>
+                        <span className="p-x">See</span>
+                        <Arrow className={styles.seeArrow} />
+                      </button>
+                    </div>
                   </div>
                   <div className={styles.imageContainer}>
                     <Image src={project.img} fill sizes="100%" alt={`${project.title} — ${project.subtitle}`} />
